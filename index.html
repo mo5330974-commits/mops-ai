@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mops AI</title>
+<style>
+body{margin:0;background:#171329;color:white;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;padding:20px}
+.logo{font-size:55px}
+h1{color:#bda5ff}
+.card{background:#292342;padding:20px;border-radius:20px;margin:15px 0}
+button,select,textarea{width:100%;padding:14px;margin:8px 0;border:0;border-radius:12px;font-size:16px;box-sizing:border-box}
+button{background:#a98aff;color:#171329;font-weight:bold}
+textarea{height:110px}
+button:active{transform:scale(.98)}
+small{color:#c8bfdc}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🐶</div>
+<h1>Mops AI</h1>
+<p>Твоя студия создания видео</p>
+</header>
+<div class="card">
+<h2>🎬 Создать видео</h2>
+<textarea id="prompt" placeholder="Опиши своё видео..."></textarea>
+<select id="mode">
+<option>Текст → Видео</option>
+<option>Фото → Видео</option>
+<option>Говорящие персонажи</option>
+</select>
+<select id="quality">
+<option>720p</option>
+<option selected>1080p</option>
+<option>2K</option>
+<option>4K</option>
+</select>
+<select id="duration">
+<option>10 секунд</option>
+<option>30 секунд</option>
+<option>1 минута</option>
+<option>3 минуты</option>
+<option>5 минут</option>
+</select>
+<button onclick="createVideo()">✨ Подготовить видео</button>
+<p id="result"></p>
+</div>
+<div class="card">
+<h2>🤖 Каталог ИИ</h2>
+<p>Здесь будут доступные ИИ-модели и их функции.</p>
+<p>🎥 Генерация видео</p>
+<p>🖼️ Оживление фотографий</p>
+<p>🎤 Голоса персонажей</p>
+</div>
+<script>
+function createVideo(){
+let p=document.getElementById('prompt').value;
+let m=document.getElementById('mode').value;
+let q=document.getElementById('quality').value;
+let d=document.getElementById('duration').value;
+let r=document.getElementById('result');
+if(!p.trim()){r.innerText='Сначала опиши видео!';return;}
+r.innerText='Проект подготовлен! Режим: '+m+'. Качество: '+q+'. Длительность: '+d+'. Для настоящей генерации нужно подключить ИИ-сервис.';
+}
+</script>
+</body>
+</html>
